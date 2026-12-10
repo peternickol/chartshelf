@@ -1,0 +1,30 @@
+name: Pages
+'on':
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+    inputs:
+      compute:
+        description: Execution host (hosted is independent recovery)
+        type: choice
+        default: local
+        options:
+          - local
+          - hosted
+      publish:
+        description: Publish the verified site (false runs acceptance only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  pages:
+    uses: peternickol/stalesmash/.github/workflows/pages.yml@db6feb670a9c31240308ff00534a2557bda40c19
+    with:
+      compute: ${{ github.event_name == 'workflow_dispatch' && inputs.compute || 'auto' }}
+      publish: ${{ (github.event_name == 'push' && vars.PAGES_PUBLISH_ENABLED != 'false') || inputs.publish == true }}
+      mode: static
+      stamp: false

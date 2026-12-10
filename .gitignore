@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+
+# Local CI tools and verification output.
+.work/
